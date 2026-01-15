@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Learning Lab - Prof. Maria Grazia Bianco</title>
+    <style>
+        :root {
+            --primary-azure: #0077be;
+            --secondary-azure: #e0f2f1;
+            --dark-blue: #002f6c;
+            --accent-blue: #00a8e8;
+            --bg-light: #f4f9ff;
+            --text-color: #2c3e50;
+            --success: #27ae60;
+            --error: #e74c3c;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-azure), var(--dark-blue));
+            color: var(--white);
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .signature {
+            font-weight: bold;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        nav {
+            background: var(--white);
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: none;
+            border: 2px solid transparent;
+            color: var(--primary-azure);
+            padding: 8px 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+
+        nav button.active {
+            background: var(--primary-azure);
+            color: var(--white);
+        }
+
+        nav button:hover {
+            background-color: var(--secondary-azure);
+        }
+
+        main {
+            flex: 1;
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .page {
+            display: none;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: var(--primary-azure);
+            border-bottom: 3px solid var(--secondary-azure);
+            padding-bottom: 12px;
+            margin-top: 0;
+        }
+
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .exercise-container {
+            margin-bottom: 50px;
+            padding: 25px;
+            border: 1px solid #e0e6ed;
+            border-radius: 12px;
+            background-color: #ffffff;
+            position: relative;
+        }
+
+        .exercise-title {
+            font-weight: bold;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+            display: block;
+            font-size: 1.2rem;
+            border-left: 5px solid var(--accent-blue);
+            padding-left: 15px;
+        }
+
+        .ex-item {
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            border: 2px solid #d1d9e6;
+            border-radius: 6px;
+            width: 180px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-azure);
+        }
+
+        .correct { border-color: var(--success) !important; background-color: #f1fbf4; }
+        .wrong { border-color: var(--error) !important; background-color: #fff5f5; }
+
+        .btn-check {
+            background: var(--primary-azure);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 0 var(--dark-blue);
+            transition: all 0.1s;
+        }
+
+        .btn-check:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--dark-blue);
+        }
+
+        .solution-box {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8fbff;
+            border: 1px solid var(--secondary-azure);
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .reading-text {
+            background: #fffdf0;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #ffe58f;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            color: #444;
+        }
+
+        footer {
+            background: var(--dark-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 50px;
+        }
+
+        .resource-card {
+            background: var(--secondary-azure);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .resource-card:hover {
+            transform: translateX(5px);
+        }
+
+        .resource-info h3 {
+            margin: 0;
+            color: var(--dark-blue);
+            font-size: 1.1rem;
+        }
+
+        .resource-info p {
+            margin: 5px 0 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .resource-btn {
+            background: var(--primary-azure);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .resource-btn:hover {
+            background: var(--dark-blue);
+        }
+
+        @media (max-width: 768px) {
+            input[type="text"] { width: 100%; }
+            .hero-img { height: 200px; }
+            .resource-card { flex-direction: column; text-align: center; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>English Learning Platform</h1>
+    <p>Teaching and studying resources</p>
+    <span class="signature">SITE CREATED BY PROF. MARIA GRAZIA BIANCO</span>
+</header>
+
+<nav>
+    <button onclick="showPage('home')" id="btn-home" class="active">HOME</button>
+    <button onclick="showPage('theory')" id="btn-theory">THEORY</button>
+    <button onclick="showPage('exercises')" id="btn-exercises">EXERCISES</button>
+    <button onclick="showPage('resources')" id="btn-resources">RESOURCES</button>
+</nav>
+
+<main>
+    <!-- HOME PAGE -->
+    <section id="home" class="page active">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=1200&q=80" alt="Learning English" class="hero-img">
+            <h2>Welcome to the Digital English Lab</h2>
+            <p>This platform contains a comprehensive set of exercises based on our classroom materials. Here you can practice grammar, vocabulary about jobs, and reading comprehension skills.</p>
+            <div style="background: var(--secondary-azure); padding: 20px; border-radius: 10px; margin-top: 20px;">
+                <h3 style="margin-top:0;">What's inside?</h3>
+                <ul>
+                    <li><strong>Articles:</strong> A, An, and Some (including special cases).</li>
+                    <li><strong>Jobs:</strong> Vocabulary and descriptions of various professions.</li>
+                    <li><strong>Family Story:</strong> Detailed reading about Elton's family.</li>
+                    <li><strong>Sentence Practice:</strong> Plurals, adjectives, and translations.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- THEORY PAGE -->
+    <section id="theory" class="page">
+        <div class="card">
+            <h2>Theoretical Framework</h2>
+            <div class="theory-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div style="background: #f0f7ff; padding: 20px; border-radius: 10px; border-left: 4px solid var(--primary-azure);">
+                    <h3>1. Articles (A / An / Some)</h3>
+                    <p><strong>A:</strong> Use before consonant sounds. <em>A truck, a mechanic.</em></p>
+                    <p><strong>An:</strong> Use before vowel sounds. <em>An orange, an electrician.</em></p>
+                    <p><strong>Some:</strong> Use for plurals. <em>Some coins, some people.</em></p>
+                    <p><em>Note:</em> "A university" (U sounds like Y) and "An umbrella" (U is a vowel sound).</p>
+                </div>
+                <div style="background: #f0f7ff; padding: 20px; border-radius: 10px; border-left: 4px solid var(--primary-azure);">
+                    <h3>2. Describing Jobs</h3>
+                    <p>We use adjectives to qualify professions:</p>
+                    <ul>
+                        <li><strong>Hard job:</strong> long hours, little money.</li>
+                        <li><strong>Dangerous:</strong> high risk (e.g., firefighter).</li>
+                        <li><strong>Interesting:</strong> keeps you engaged.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXERCISES PAGE -->
+    <section id="exercises" class="page">
+        <div class="card">
+            <h2>Interactive Practice Hub</h2>
+
+            <!-- EX 1: Basic Articles -->
+            <div class="exercise-container" id="ex1">
+                <span class="exercise-title">Exercise 1: Insert "a", "an" or "some"</span>
+                <div class="exercise-grid">
+                    <div class="ex-item">1. <input type="text" data-answer="an"> orange</div>
+                    <div class="ex-item">2. <input type="text" data-answer="a"> box</div>
+                    <div class="ex-item">3. <input type="text" data-answer="a"> yogurt</div>
+                    <div class="ex-item">4. <input type="text" data-answer="some"> bananas</div>
+                    <div class="ex-item">5. <input type="text" data-answer="a"> pizza</div>
+                    <div class="ex-item">6. <input type="text" data-answer="some"> watches</div>
+                    <div class="ex-item">7. <input type="text" data-answer="some"> sandwiches</div>
+                    <div class="ex-item">8. <input type="text" data-answer="some"> people</div>
+                    <div class="ex-item">9. <input type="text" data-answer="an"> iPod</div>
+                    <div class="ex-item">10. <input type="text" data-answer="a"> university student</div>
+                    <div class="ex-item">11. <input type="text" data-answer="a"> toy</div>
+                    <div class="ex-item">12. <input type="text" data-answer="some"> coins</div>
+                    <div class="ex-item">13. <input type="text" data-answer="an"> umbrella</div>
+                    <div class="ex-item">14. <input type="text" data-answer="some"> trolley bags</div>
+                    <div class="ex-item">15. <input type="text" data-answer="an"> identity card</div>
+                </div>
+                <button class="btn-check" onclick="checkEx('ex1')">Check All</button>
+                <div class="solution-box">Answers: 1.an, 2.a, 3.a, 4.some, 5.a, 6.some, 7.some, 8.some, 9.an, 10.a, 11.a, 12.some, 13.an, 14.some, 15.an</div>
+            </div>
+
+            <!-- EX 2: Special Articles -->
+            <div class="exercise-container" id="ex2">
+                <span class="exercise-title">Exercise 2: Special Cases (A or An)</span>
+                <div class="exercise-grid">
+                    <div class="ex-item">1. <input type="text" data-answer="a"> university</div>
+                    <div class="ex-item">2. <input type="text" data-answer="an"> umbrella</div>
+                    <div class="ex-item">3. <input type="text" data-answer="a"> hamburger</div>
+                    <div class="ex-item">4. <input type="text" data-answer="an"> idea</div>
+                    <div class="ex-item">5. <input type="text" data-answer="a"> UFO</div>
+                    <div class="ex-item">6. <input type="text" data-answer="an"> MP3</div>
+                    <div class="ex-item">7. <input type="text" data-answer="an"> orange</div>
+                    <div class="ex-item">8. <input type="text" data-answer="a"> DVD</div>
+                    <div class="ex-item">9. <input type="text" data-answer="an"> IBM computer</div>
+                    <div class="ex-item">10. <input type="text" data-answer="a"> SUV</div>
+                    <div class="ex-item">11. <input type="text" data-answer="an"> American man</div>
+                    <div class="ex-item">12. <input type="text" data-answer="a"> Euro</div>
+                </div>
+                <button class="btn-check" onclick="checkEx('ex2')">Check Special Cases</button>
+            </div>
+
+            <!-- EX 3: Elton's Story (The 12 questions from PDF) -->
+            <div class="exercise-container" id="elton-comp">
+                <span class="exercise-title">Exercise 3: Elton's Family (Reading Comprehension)</span>
+                <div class="reading-text">
+                    "Hello, I'm Elton. I'm 39 and I'm a truck driver. It's a hard job: long hours and little money! But I'm happy anyway. My family is big. In the photo I'm with my brother Borian and my sister Melita. Borian is a mechanic and is only 22. He's young but he's a good boy. My sister Melita is 29; she's unemployed at the moment. My parents aren't in the photo: my father is a pensioner and my mother is a housewife."
+                </div>
+                <div class="ex-item">1. How old is Elton? <input type="text" data-answer="39"></div>
+                <div class="ex-item">2. What's his job? <input type="text" data-answer="truck driver"></div>
+                <div class="ex-item">3. Is it a hard job? <input type="text" data-answer="yes"> (Yes/No)</div>
+                <div class="ex-item">4. Is Elton happy or sad? <input type="text" data-answer="happy"></div>
+                <div class="ex-item">5. Who's Borian? <input type="text" data-answer="brother"></div>
+                <div class="ex-item">6. What's his job? <input type="text" data-answer="mechanic"></div>
+                <div class="ex-item">7. How old is he? <input type="text" data-answer="22"></div>
+                <div class="ex-item">8. Is he a good boy? <input type="text" data-answer="yes"></div>
+                <div class="ex-item">9. Who's Melita? <input type="text" data-answer="sister"></div>
+                <div class="ex-item">10. How old is she? <input type="text" data-answer="29"></div>
+                <div class="ex-item">11. What's her job? <input type="text" data-answer="unemployed"></div>
+                <div class="ex-item">12. Is Elton's mum a pensioner? <input type="text" data-answer="no"> (No, she is a housewife)</div>
+                <button class="btn-check" onclick="checkEx('elton-comp')">Check Comprehension</button>
+            </div>
+
+            <!-- EX 4: Jobs Vocabulary -->
+            <div class="exercise-container" id="jobs-vocab">
+                <span class="exercise-title">Exercise 4: Job Matching</span>
+                <p><em>Match the person to the job title:</em></p>
+                <div class="ex-item">1. Person who works in a kitchen: <input type="text" data-answer="cook"></div>
+                <div class="ex-item">2. Person who cleans houses: <input type="text" data-answer="cleaner"></div>
+                <div class="ex-item">3. Person who works in a factory: <input type="text" data-answer="factory worker"></div>
+                <div class="ex-item">4. Person who cuts hair: <input type="text" data-answer="hairdresser"></div>
+                <div class="ex-item">5. Person who helps elderly people: <input type="text" data-answer="care giver"></div>
+                <div class="ex-item">6. Person who repairs electrical things: <input type="text" data-answer="electrician"></div>
+                <div class="ex-item">7. Person who paints walls: <input type="text" data-answer="painter"></div>
+                <div class="ex-item">8. Person who works in a school: <input type="text" data-answer="teacher"></div>
+                <button class="btn-check" onclick="checkEx('jobs-vocab')">Check Jobs</button>
+            </div>
+
+            <!-- EX 5: Plurals -->
+            <div class="exercise-container" id="plurals">
+                <span class="exercise-title">Exercise 5: Transform to Plural (Use 'some')</span>
+                <div class="ex-item">1. A drink -> <input type="text" data-answer="some drinks"></div>
+                <div class="ex-item">2. A coin -> <input type="text" data-answer="some coins"></div>
+                <div class="ex-item">3. A cat -> <input type="text" data-answer="some cats"></div>
+                <div class="ex-item)4. A city -> <input type="text" data-answer="some cities"></div>
+                <div class="ex-item">5. A watch -> <input type="text" data-answer="some watches"></div>
+                <div class="ex-item">6. A child -> <input type="text" data-answer="some children"></div>
+                <div class="ex-item">7. A woman -> <input type="text" data-answer="some women"></div>
+                <button class="btn-check" onclick="checkEx('plurals')">Check Plurals</button>
+            </div>
+
+            <!-- EX 6: Adjectives & VERY -->
+            <div class="exercise-container" id="very-ex">
+                <span class="exercise-title">Exercise 6: Add "VERY" to describe</span>
+                <div class="ex-item">1. A fast car -> <input type="text" style="width:250px" data-answer="a very fast car"></div>
+                <div class="ex-item">2. A difficult problem -> <input type="text" style="width:250px" data-answer="a very difficult problem"></div>
+                <div class="ex-item">3. An expensive ring -> <input type="text" style="width:250px" data-answer="a very expensive ring"></div>
+                <div class="ex-item">4. A tall man -> <input type="text" style="width:250px" data-answer="a very tall man"></div>
+                <div class="ex-item">5. An interesting story -> <input type="text" style="width:250px" data-answer="a very interesting story"></div>
+                <button class="btn-check" onclick="checkEx('very-ex')">Check Phrases</button>
+            </div>
+
+            <!-- EX 7: Translations -->
+            <div class="exercise-container" id="trans-ex">
+                <span class="exercise-title">Exercise 7: English Translation</span>
+                <div class="ex-item">1. Sono un autista di camion: <input type="text" style="width:250px" data-answer="I am a truck driver"></div>
+                <div class="ex-item">2. È un lavoro pericoloso: <input type="text" style="width:250px" data-answer="It is a dangerous job"></div>
+                <div class="ex-item">3. Mia madre è una casalinga: <input type="text" style="width:250px" data-answer="My mother is a housewife"></div>
+                <div class="ex-item">4. Borian ha 22 anni: <input type="text" style="width:250px" data-answer="Borian is 22 years old"></div>
+                <div class="ex-item">5. Ho alcuni libri interessanti: <input type="text" style="width:250px" data-answer="I have some interesting books"></div>
+                <button class="btn-check" onclick="checkEx('trans-ex')">Check Translation</button>
+                <div class="solution-box">1. I am a truck driver | 2. It is a dangerous job | 3. My mother is a housewife | 4. Borian is 22 years old (or 'Borian is 22') | 5. I have some interesting books</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- RESOURCES PAGE -->
+    <section id="resources" class="page">
+        <div class="card">
+            <h2>Teaching and Studying Resources</h2>
+            <p>Access high-quality external resources to deepen your understanding of jobs and vocabulary:</p>
+            
+            <!-- NEW RESOURCE 1 -->
+            <div class="resource-card">
+                <div class="resource-info">
+                    <h3>Jobs and Occupations - Wordwall</h3>
+                    <p>Interactive games and community quizzes for A1-A2 levels.</p>
+                </div>
+                <a href="https://wordwall.net/en-br/community/a1-a2-jobs-and-occupations" target="_blank" class="resource-btn">Start Playing</a>
+            </div>
+
+            <!-- NEW RESOURCE 2 -->
+            <div class="resource-card">
+                <div class="resource-info">
+                    <h3>Jobs Vocabulary - British Council</h3>
+                    <p>LearnEnglish Teens: Comprehensive vocabulary list and exercises.</p>
+                </div>
+                <a href="https://learnenglishteens.britishcouncil.org/vocabulary/a1-a2-vocabulary/jobs" target="_blank" class="resource-btn">Visit Website</a>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-info">
+                    <h3>Mentimeter Interactive Quiz</h3>
+                    <p>Live classroom interaction tool for unit reviews.</p>
+                </div>
+                <a href="#" class="resource-btn">Open Link</a>
+            </div>
+
+            <p style="text-align:center; font-style:italic; margin-top:30px; color:#777;">
+                "Education is the most powerful weapon which you can use to change the world."
+            </p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Academic Year</p>
+    <p class="signature">SITE CREATED BY PROF. MARIA GRAZIA BIANCO</p>
+    <p><small>teaching and studying resources</small></p>
+</footer>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        document.getElementById('btn-' + pageId).classList.add('active');
+        
+        window.scrollTo(0, 0);
+    }
+
+    function checkEx(containerId) {
+        const container = document.getElementById(containerId);
+        const inputs = container.querySelectorAll('input[type="text"]');
+        const solutionBox = container.querySelector('.solution-box');
+        let correctCount = 0;
+
+        inputs.forEach(input => {
+            const userAns = input.value.trim().toLowerCase().replace(/[.,!]/g, "");
+            const correctAns = input.getAttribute('data-answer').toLowerCase().replace(/[.,!]/g, "");
+
+            let matched = false;
+            if (userAns === correctAns) matched = true;
+            if (correctAns === "22" && userAns === "22 years old") matched = true;
+            if (correctAns === "39" && userAns === "39 years old") matched = true;
+            if (correctAns === "truck driver" && userAns === "a truck driver") matched = true;
+
+            if (matched) {
+                input.classList.remove('wrong');
+                input.classList.add('correct');
+                correctCount++;
+            } else {
+                input.classList.remove('correct');
+                input.classList.add('wrong');
+            }
+        });
+
+        if (solutionBox) solutionBox.style.display = 'block';
+
+        let feedback = container.querySelector('.feedback-msg');
+        if (!feedback) {
+            feedback = document.createElement('p');
+            feedback.className = 'feedback-msg';
+            container.appendChild(feedback);
+        }
+        
+        feedback.style.fontWeight = 'bold';
+        feedback.style.marginTop = '15px';
+        feedback.style.padding = '10px';
+        feedback.style.borderRadius = '5px';
+        
+        if (correctCount === inputs.length) {
+            feedback.style.color = '#27ae60';
+            feedback.style.backgroundColor = '#e8f8f0';
+            feedback.innerHTML = "Perfect! All answers are correct.";
+        } else {
+            feedback.style.color = '#e74c3c';
+            feedback.style.backgroundColor = '#fdf2f2';
+            feedback.innerHTML = "You got " + correctCount + " out of " + inputs.length + " correct. Keep practicing!";
+        }
+    }
+
+    window.onload = () => {
+        console.log("Lab started successfully for Prof. Maria Grazia Bianco");
+    };
+</script>
+
+</body>
+</html>
